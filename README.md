@@ -1,35 +1,38 @@
-# Gerenciamente de Clientes
+# Customer Management
 
-Uma área administrativa para o usuário conseguir gerenciar seus clientes.
+An administrative area that allows users to manage their customers.
 
-## O que foi utilizado
+## Technologies Used
 
-Front-end
+### Front-end
+
 * Next.js
 * TypeScript
 * Tailwind CSS
 * Shadcn/ui
-* Formulários com React-Hook-Form e Zod
+* Forms with React Hook Form and Zod
 * React Query
 
-Back-end
+### Back-end
+
 * PHP 8.2
-* Banco de dados MySql
-* JWT para autenticação
+* MySQL database
+* JWT authentication
 
-## Funcionalidades
-* [x] Cadastro de usuários administrator
-* [x] Carregamento na dashboard de todos os cliente pertencente ao usuário logado.
-* [x] Adicionar um novo cliente para o usuário logado.
-* [x] Visualizar as informação de determinado cliente, de acordo com o ID
-* [x] Cadastro de endereços para determinado cliente
-* [x] Deletar um cliente
-* [x] Deletar um endereço, pertencente a um cliente
-* [x] Atualizar os dados de um cliente
+## Features
 
-## Inicialização do Projeto
+* [x] Administrator user registration
+* [x] Load all customers belonging to the logged-in user on the dashboard
+* [x] Add a new customer to the logged-in user's account
+* [x] View customer information by ID
+* [x] Add addresses to a specific customer
+* [x] Delete a customer
+* [x] Delete an address belonging to a customer
+* [x] Update customer information
 
-Clone esse repositório:
+## Project Setup
+
+Clone this repository:
 
 ```bash
 git clone https://github.com/TeuSoares/customer-management.git
@@ -37,90 +40,131 @@ git clone https://github.com/TeuSoares/customer-management.git
 
 ### Front-end:
 
-Instalar as dependências e iniciar. 
-```bash
+Install the dependencies and start the application:
+
+```bash id="k9s7m2"
     cd web
 ```
-```bash
+
+```bash id="p3x8q1"
     npm install
 ```
-```bash
+
+```bash id="v6n4r5"
     npm run dev
 ```
 
-Se quiser utilizar docker, basta rodar o comando
-```bash
+If you want to use Docker, simply run:
+
+```bash id="t2w5j8"
     cd web
 ```
-```bash
+
+```bash id="m7q1c4"
     docker compose up -d
 ```
 
-Crie o .env na raiz do projeto web
-```bash
+Create the `.env` file in the root of the web project:
+
+```bash id="r8d3y6"
     cp .env.example .env
 ```
 
-Configure a variável NEXT_PUBLIC_API_URL no .env, especificando o local que seu back está rodando (Ex: http://localhost:8080)
+Configure the `NEXT_PUBLIC_API_URL` variable in the `.env` file, specifying where your back-end is running (e.g. `http://localhost:8080`).
 
-Seu front estará rodando em: http://localhost:3000
+Your front-end will be running at:
 
-### Configurando o back-end:
+`http://localhost:3000`
 
-Instalando as dependências
-```bash
+### Back-end Setup:
+
+Install the dependencies:
+
+```bash id="a4n6p9"
     cd server
 ```
-```bash
-    composer install ou docker compose run --rm composer install
+
+```bash id="c7v2k5"
+    composer install
 ```
 
-Crie o .env e configure as variáveis necessárias
-```bash
+Or, if you are using Docker:
+
+```bash id="f3m8q1"
+    docker compose run --rm composer install
+```
+
+Create the `.env` file and configure the required variables:
+
+```bash id="h5r9t2"
     cp .env.example .env
 ```
+
+```text id="j1w6s4"
+DB_CONNECTION=<connection> // MySQL by default
+DB_HOST=<host> // 127.0.0.1 by default, but if you are using Docker, set it to mysql
+DB_PORT=<port> // 3306 by default
+DB_DATABASE=<database_name>
+DB_USERNAME=<username>
+DB_PASSWORD=<password>
+
+TOKEN_KEY=<JWT_key> // Can be any key
 ```
-DB_CONNECTION=<conexão> // Por padrão deixei como mysql
-DB_HOST=<host> // Padrão 127.0.0.1, mas se estiver utilizando docker, defina como mysql
-DB_PORT=<porta> // Por padrão deixei como 3306
-DB_DATABASE=<nomeDoBanco>
-DB_USERNAME=<usuario>
-DB_PASSWORD=<senha>
 
-TOKEN_KEY=<chave JWT> // Pode ser qualquer chave
-```
+### Starting the Server Without Docker
 
-Iniciar o servidor sem Docker
+You can use PHP's built-in server. To do so, run:
 
-- Você pode utilizar o servidor embutido do PHP. Para isso rode o comando:
-
-```bash
+```bash id="n3b7x2"
     composer run server
 ```
-``Esse comando irá iniciar um servidor embutido PHP na porta 8080 dentro da pasta public do projeto``
 
-- Se estiver utilizando o apache, existe duas possibilidades para rodar o projeto.
+This command will start a PHP built-in server on port 8080, serving the project's `public` folder.
 
-1. Na variavel NEXT_PUBLIC_API_URL no .env do front. Deverá ser especificado o local onde está o projeto
-  ``Ex: http://localhost/<pasta_principal>/server/public``
+If you are using Apache, there are two ways to run the project.
 
-1. Outra possibilidade é adicionar o .htaccess abaixo dentro da pasta root do apache. (Ex: www), redirecionando para a pasta public dentro de server.
-   
-    ```
-    RewriteEngine On
-    RewriteCond %{REQUEST_URI} !^/nomeDaPastaPrincipal/server/public/
-    RewriteRule ^(.*)$ /nomeDaPastaPrincipal/server/public/$1 [L]
-    ```
+1. In the `NEXT_PUBLIC_API_URL` variable in the front-end `.env` file, specify the location where the project is running.
 
-Iniciando com Docker:
-```bash
+   Example:
+
+```text id="q8k4m1"
+http://localhost/<main_folder>/server/public
+```
+
+2. Another option is to add the following `.htaccess` file inside the Apache root folder (e.g. `www`), redirecting requests to the `public` folder inside `server`.
+
+```apache id="s5v9d3"
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/mainFolder/server/public/
+RewriteRule ^(.*)$ /mainFolder/server/public/$1 [L]
+```
+
+### Starting with Docker
+
+```bash id="u2x6p8"
     docker compose up -d nginx
 ```
-``Irá subir para você o container do PHP, MySQL, PHPMyAdmin e Nginx``
 
-``O servidor vai rodar em http://localhost:8080``
+This will start the PHP, MySQL, PHPMyAdmin, and Nginx containers.
 
-Configurando o banco de dados
-   - Crie um novo banco de dados e execute o script sql que está dentro da pasta bootstrap em server, no MySQL.
-   - Caso esteja utilizando com docker, o PHPMyAdmin vai estar rodando em: ``http://localhost:8081``
-   - Um caminho mais rápido, é você logo após ter criado seu banco de dados e configurado as conexões no .env, você poderá executar o comando ```composer run migrate``` ou se estiver utilizando docker ```docker compose run --rm composer run migrate```. Dessa forma todas as tabelas serão migradas para o banco e dados.
+The server will be running at:
+
+`http://localhost:8080`
+
+### Database Setup
+
+* Create a new database and run the SQL script located inside the `bootstrap` folder in `server` using MySQL.
+* If you are using Docker, PHPMyAdmin will be available at: `http://localhost:8081`
+* A faster option is to create your database, configure the connections in the `.env` file, and then run:
+
+```bash
+composer run migrate
+```
+
+Or, if you are using Docker:
+
+```bash
+docker compose run --rm composer run migrate
+```
+
+This will migrate all tables to the database.
